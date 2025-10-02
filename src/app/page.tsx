@@ -204,16 +204,16 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-100 to-blue-200">
-      <div className="container mx-auto max-w-4xl px-4 py-8">
-        <div className="bg-white rounded-xl shadow-xl overflow-hidden">
+    <div className="min-h-screen bg-white">
+      <div className="container mx-auto max-w-4xl px-3 py-2">
+        <div className="retro-border-thick bg-white">
           <div className="h-[700px] flex flex-col">
-            <div className="p-4 bg-blue-50 border-b border-blue-200">
-              <h1 className="text-2xl font-semibold text-gray-800">AI Poet Chat</h1>
-              <p className="text-sm text-gray-600">Chat with Whomp, the French AI poet</p>
+            <div className="p-3 retro-border-thick bg-white border-b border-black">
+              <h1 className="text-2xl font-bold text-black">AI Poet Chat</h1>
+              <p className="text-sm text-black">Chat with Whomp, the French AI poet</p>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-6">
+            <div className="flex-1 overflow-y-auto p-3 space-y-4">
               {messages.slice(1).map((message) => (
                 <div
                   key={message.id}
@@ -222,8 +222,8 @@ export default function Home() {
                   }`}
                 >
                   {message.role === 'assistant' && (
-                    <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
-                      <Bot size={20} className="text-blue-600" />
+                    <div className="w-8 h-8 retro-border bg-white flex items-center justify-center">
+                      <Bot size={20} className="text-black" />
                     </div>
                   )}
 
@@ -233,10 +233,10 @@ export default function Home() {
                     }`}
                   >
                     <div
-                      className={`rounded-2xl p-4 ${
+                      className={`retro-border p-3 ${
                         message.role === 'user'
-                          ? 'bg-blue-500 text-white' + (message.isFloating ? ' animate-bounce' : '')
-                          : 'bg-gray-100 text-gray-800'
+                          ? 'bg-black text-white'
+                          : 'bg-white text-black'
                       }`}
                     >
                       <p className="whitespace-pre-wrap">{message.content}</p>
@@ -245,7 +245,7 @@ export default function Home() {
                     {message.role === 'assistant' && (
                       <button
                         onClick={() => speakText(message.content)}
-                        className="mt-2 text-gray-500 hover:text-gray-700 transition-colors"
+                        className="mt-2 text-black hover:bg-gray-100 retro-border px-2 py-1"
                         aria-label="Text to speech"
                       >
                         <Volume2 size={16} />
@@ -253,15 +253,15 @@ export default function Home() {
                     )}
 
                     {message.timestamp && (
-                      <span className="text-xs text-gray-500 mt-1">
+                      <span className="text-xs text-black mt-1 mono">
                         {new Date(message.timestamp).toLocaleTimeString()}
                       </span>
                     )}
                   </div>
 
                   {message.role === 'user' && (
-                    <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
-                      <User size={20} className="text-gray-600" />
+                    <div className="w-8 h-8 retro-border bg-white flex items-center justify-center">
+                      <User size={20} className="text-black" />
                     </div>
                   )}
                 </div>
@@ -269,14 +269,14 @@ export default function Home() {
 
               {isLoading && (
                 <div className="flex justify-start items-center space-x-2">
-                  <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
-                    <Bot size={20} className="text-blue-600" />
+                  <div className="w-8 h-8 retro-border bg-white flex items-center justify-center">
+                    <Bot size={20} className="text-black" />
                   </div>
-                  <div className="bg-gray-100 rounded-2xl p-4">
+                  <div className="bg-white retro-border p-3">
                     <div className="flex space-x-2">
-                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                      <div className="w-2 h-2 bg-black animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                      <div className="w-2 h-2 bg-black animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                      <div className="w-2 h-2 bg-black animate-bounce" style={{ animationDelay: '300ms' }}></div>
                     </div>
                   </div>
                 </div>
@@ -284,23 +284,23 @@ export default function Home() {
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="p-4 bg-white border-t border-gray-200">
+            <div className="p-3 bg-white border-t border-black">
               <form onSubmit={handleSubmit} className="flex items-center space-x-2">
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Type your message..."
-                  className="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="flex-1 p-2 retro-border bg-white text-black focus:outline-none"
                   disabled={isLoading}
                 />
                 <button
                   type="button"
                   onClick={isRecording ? stopRecording : startRecording}
-                  className={`p-3 rounded-lg transition-colors ${
+                  className={`p-2 retro-border ${
                     isRecording
-                      ? 'bg-red-500 hover:bg-red-600 text-white'
-                      : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                      ? 'bg-black text-white hover:bg-gray-800'
+                      : 'bg-white text-black hover:bg-gray-100'
                   }`}
                   disabled={isLoading}
                 >
@@ -308,7 +308,7 @@ export default function Home() {
                 </button>
                 <button
                   type="submit"
-                  className="p-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="p-2 bg-black text-white retro-border hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={!input.trim() || isLoading}
                 >
                   <Send size={20} />
